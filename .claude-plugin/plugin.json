@@ -1,9 +1,9 @@
 {
   "name": "firmlore",
   "displayName": "Firmlore",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Your company's memory in Claude: the rules, decisions and open customer files each person is allowed to see, applied before a draft is written.",
-  "author": { "name": "Firmlore", "email": "support@firmlore.tech", "url": "https://firmlore.tech" },
+  "author": { "name": "Firmlore", "email": "contact@elitetalents.fr", "url": "https://firmlore.tech" },
   "homepage": "https://firmlore.tech",
   "repository": "https://github.com/64Etienne/firmlore-plugin",
   "documentationUrl": "https://firmlore.tech/docs",
