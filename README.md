@@ -25,8 +25,8 @@ People see the rules of their department, up to their level. A rule learned from
 
 ## Business contacts
 
-An open customer file can name one contact: name, job title and work address. They come from the conversations of the employee who saves the file, never from a bought list or a public directory. The company using Firmlore holds them on the basis of its legitimate interest (GDPR, article 6.1.f), to keep serving that customer when a colleague is away. Anyone listed can ask to be removed at contact@elitetalents.fr, and we act within one month.
+An open customer file can name one contact: name, job title and work address. They come from the conversations of the employee who saves the file, never from a bought list or a public directory. The company using Firmlore holds them on the basis of its legitimate interest (GDPR, article 6.1.f), to keep serving that customer when a colleague is away. Anyone listed can ask to be removed at support@firmlore.tech, and we act within one month.
 
 ## Help
 
-Documentation: [firmlore.tech/docs](https://firmlore.tech/docs). Contact: contact@elitetalents.fr. Made by SASU EBO, Toulouse, France.
+Documentation: [firmlore.tech/docs](https://firmlore.tech/docs). Contact: support@firmlore.tech. Made by SASU EBO, Toulouse, France.
