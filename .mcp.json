@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "firmlore": { "type": "http", "url": "https://firmlore.tech/mcp" }
+  }
+}
