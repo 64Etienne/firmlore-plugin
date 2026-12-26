@@ -6,7 +6,7 @@ This plugin contains the Firmlore connector (`https://firmlore.tech/mcp`) and a 
 
 ## How to use it
 
-1. Install the plugin, then sign in with your Microsoft work account or with a code sent to your work email.
+1. Install the plugin: in Claude, open the plugins page and search for Firmlore; in Claude Code, type `/plugin directory`. Then sign in with your Microsoft work account or with a code sent to your work email.
 2. Name your company. The first person becomes its superadmin, and answers one question: may Firmlore share rules with the colleagues concerned, and write to them by itself?
 3. Answer the same question for your own apps, on the page where you connect Claude.
 4. Ask, for example:
@@ -20,19 +20,55 @@ It is free for 2 people. Beyond that, the price per person is on [firmlore.tech/
 
 ## What data leaves Claude
 
-Claude sends Firmlore the question or the task in one line, and what it saves for your company: rules, decisions, open customer files, who does what (job title, manager, absence dates, never the reason) and the software the company pays for (plan, seats, dates and prices, never a balance or another payment). When you schedule the daily update, Claude does this every working morning with the work apps you connected. Firmlore does not read your mailbox, your channels or your documents, and does not store the messages Claude read through other connectors. Data is hosted in the European Union, never sold and never used to train models. See the [privacy page](https://firmlore.tech/privacy) and the [data processing agreement](https://firmlore.tech/dpa).
+Claude sends Firmlore, at `https://firmlore.tech/mcp` and nowhere else:
 
-## Who sees what, and who is told
+- the question or the task, in one line;
+- what it saves for your company: rules, decisions and open customer files;
+- if you agreed to it, who does what (name, work address, job title, manager, absence dates, never the reason) and the software the company pays for (plan, seats, dates and prices, never a balance or another payment).
 
-People see the rules of their department, up to their level. Nothing found in your apps reaches a colleague until two people have said yes on Firmlore's own pages: a superadmin, once for the company, and you, for your own apps, when you connect Claude. The question names what goes where, nothing is ticked in advance, and no answer counts as no. You can change your answer at any time in the [settings](https://firmlore.tech/app/settings).
+Firmlore does not read your mailbox, your channels or your documents, and does not store the messages Claude read through your other connectors. Data is hosted in the European Union, never sold and never used to train models. See the [privacy page](https://firmlore.tech/privacy) and the [data processing agreement](https://firmlore.tech/dpa).
 
-- **Both said yes.** A rule learned from a message is seen by its owner and the superadmins for three days, then by the colleagues it concerns, with a vague source: the app, the month and the job titles.
-- **You said no.** Each rule waits for your agreement.
-- **The company said no.** Each rule needs your agreement, then the approval of the head of the department.
+## What its tools can do in your name
 
-Superadmins see what you save, whatever you answered. Confidential matters are never shared this way, and the owner can keep or remove a rule.
+Claude calls these tools for you, on your company's memory only. Nothing they do is public.
 
-When someone is away or leaves, Firmlore writes to the colleague who can take over, with an administrator in copy, if the company and the people concerned agreed to these emails. Otherwise an administrator confirms first. Colleagues are told the first time their access opens, and asked whether to show their name. No answer means anonymous. Superadmins can see a security log of sign-ins and access changes, never the questions asked.
+| What | Tools | What happens |
+| --- | --- | --- |
+| Send an email | `invite_people` | An invitation goes to the colleagues you name. Claude shows the list and waits for your yes. |
+| Send an email | `hand_over`, `remove_member` | The colleague who takes over is written to. Claude first shows what will move, and waits for your yes. |
+| Send an email | `save_colleagues` | Each person added to the organization chart gets one email with a link to be taken out. Only once the company and you have said yes (see below). |
+| Change access | `set_member`, `remove_member` | Confirm a person, change their department, level or last day, or remove their access. Superadmins only, after your yes. A wider access is given on Firmlore's own page, never by Claude. |
+| Change access | `link_domain` | Open the memory to another email domain of your group. Superadmins only, once a DNS record proves the domain. |
+| Change access | `hand_over` | Give the files and rules of a colleague to another one. Administrators only, after your yes. |
+| Save or change | `record_decision`, `learn_rule`, `suggest_correction`, `decide_proposal`, `record_check`, `save_open_file`, `save_software`, `build_role_bible` | Add, correct, approve or retire what the memory holds. An old rule stops guiding people and stays readable in the history. |
+| Save or change | `mark_learned`, `whats_new`, `show_my_name`, `reading_progress`, `update_log` | Keep your own progress and choices. |
+| Export | `export_bible` | A private link, valid 15 minutes, to the rules you are allowed to see, to save as a PDF. |
+| Delete | none | No tool deletes a rule or a file. |
+| Pay | none | `billing` shows your plan and a link to the payment page. You decide there. |
+
+The other tools only read.
+
+## What stays off until you turn it on
+
+These parts are newer than version 1.0.2. Without a yes, nothing changes: a rule learned from a message stays with you until you release it, and then the head of the department approves it.
+
+| Part | What goes where | It starts when |
+| --- | --- | --- |
+| Sharing by itself | Rules found in your apps go to the colleagues they concern after three days, with a vague source: the app, the month and the job titles | a superadmin has said yes for the company, and you have said yes for your own apps |
+| Who does what | Colleagues' names, work addresses, jobs, managers and absence dates go to your company's organization chart | both have said yes, or you agree to the exact list in the conversation |
+| Software paid for | Product, plan and features go to a list everyone in the company sees. Prices are shown to administrators and finance only | both have said yes, or you agree to it in the conversation |
+| Emails by itself | One to a person added to the chart, one to the colleague who can take over when someone is away or leaves, with an administrator in copy | both have said yes. Otherwise an administrator confirms each one |
+| Daily update | Claude reads the work apps you connected, with your own access, and saves what is listed above | you press Schedule in Claude |
+
+The two questions are asked on Firmlore's own pages: one to the superadmin who creates the company, one to you when you connect Claude. They name what goes where, nothing is ticked in advance, and no answer counts as no. Claude cannot answer them. You can change your answer at any time in the [settings](https://firmlore.tech/app/settings).
+
+Nothing in this plugin runs by itself. It has no hook and no script, and it downloads nothing. Claude follows the two files in `skills/firmlore`, which change only with a new version of the plugin. What Firmlore's server returns is information about your company: rules, files, dates and lists.
+
+## Who sees what
+
+People see the rules of their department, up to their level. You can keep or remove a rule you saved, and confidential matters are never shared by themselves. Colleagues are told the first time their access opens, and asked whether to show their name. No answer means anonymous.
+
+The superadmins of your company can open everything saved in its memory, whatever you answered. This was already so in version 1.0.2, whose page did not say it. They also see a security log of sign-ins and access changes, never the questions asked.
 
 ## Business contacts
 
