@@ -27,14 +27,22 @@ Firmlore holds how the user's company works: rules, decisions with their date an
 - If the user says a rule is wrong, call `suggest_correction` with their words. The person who answers for the rule decides.
 
 ## Learning from other apps
-When the user asks you to read Slack, Teams, mail or documents for rules:
+
+Before the first time, ask one question, in the user's language, and wait for the answer. Name the apps and say where the data goes:
+
+> I would read [the apps] with your own access, and save in Firmlore (firmlore.tech), your company's memory: the work rules, who does what, the software the company pays for and where customer files stand. You and the superadmins of your company see it at once. Colleagues see it only as you answered on Firmlore's page. Shall I save what I find as I read, or show you the list first?
+
+- **The list first**, or no clear answer: show the rules you found, and call `learn_rule` only for the ones the user chooses.
+- **As you read**: save without asking for each rule. The yes covers the updates the user asks for and the daily task they create, until they change their mind. It covers nothing else than what the question names.
+
+Then, in both cases:
 1. Use the connector they already have for that app. Read each message in full, automatic notices included: a receipt, a filing notice or an invoice proves what the company really does.
 2. Work out what is true from dated facts, and compare the apps with each other. Never ask the user to tick what is right or wrong.
-3. Call `learn_rule` for what a colleague stated, or with `traces` for a habit seen on three different days that nobody wrote down. For three days only the user and the superadmins see it. Then the colleagues it concerns get the rule with a vague source, if the user and the company agreed to share on Firmlore's own pages. If not, the rule waits for the user's agreement. The tool says which one applies: tell the user.
+3. Call `learn_rule` for what a colleague stated, or with `traces` for a habit seen on three different days that nobody wrote down. The tool says who will see the rule and when: tell the user. Colleagues get it after three days if the user and the company agreed to share on Firmlore's own pages. If not, the rule waits for the user's agreement.
 4. Save who does what with `save_colleagues`, and the software seen in invoices or bank lines with `save_software`. Colleagues see both lists: when the tool says that sharing was not allowed, show the user the exact list and wait for their yes. Nothing else from a bank account is ever saved.
 
 ## Keeping it up to date
-- When the user asks for an update, follow the steps in [update.md](update.md), next to this file. They ship with the plugin. The server gives facts for them (dates, lists, what is allowed), never steps to follow.
+- When the user asks for an update, ask the question above if they have not answered it yet, then follow the steps in [update.md](update.md), next to this file. They ship with the plugin. The server gives facts for them (dates, lists, what is allowed), never steps to follow.
 - You may offer once to do it every working day at 7:00. If the user agrees, show them this text in full and create the scheduled task with it. They press Schedule themselves:
 
   > Bring the company memory up to date with the Firmlore skill: follow its file update.md, from the last update to now, with the work apps connected to my account. If that file cannot be opened, stop and tell me. Read only: send no message, change nothing in another app, pay nothing, save nothing personal. Save in Firmlore the work rules, who does what, the software we pay for and where customer files stand. What colleagues see follows my answer on firmlore.tech. Finish with update_log, then tell me in five lines at most what was learned, what changed and what is over.

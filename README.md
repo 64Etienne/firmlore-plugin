@@ -54,13 +54,14 @@ These parts are newer than version 1.0.2. Without a yes, nothing changes: a rule
 
 | Part | What goes where | It starts when |
 | --- | --- | --- |
+| Saving as it reads | The work rules, colleagues, software and customer files Claude finds in the apps you connected go to Firmlore, your company's memory | you answer yes to the question Claude asks before the first update. Otherwise Claude shows the list and you choose, as in version 1.0.2 |
 | Sharing by itself | Rules found in your apps go to the colleagues they concern after three days, with a vague source: the app, the month and the job titles | a superadmin has said yes for the company, and you have said yes for your own apps |
 | Who does what | Colleagues' names, work addresses, jobs, managers and absence dates go to your company's organization chart | both have said yes, or you agree to the exact list in the conversation |
 | Software paid for | Product, plan and features go to a list everyone in the company sees. Prices are shown to administrators and finance only | both have said yes, or you agree to it in the conversation |
 | Emails by itself | One to a person added to the chart, one to the colleague who can take over when someone is away or leaves, with an administrator in copy | both have said yes. Otherwise an administrator confirms each one |
 | Daily update | Claude reads the work apps you connected, with your own access, and saves what is listed above | you press Schedule in Claude |
 
-The two questions are asked on Firmlore's own pages: one to the superadmin who creates the company, one to you when you connect Claude. They name what goes where, nothing is ticked in advance, and no answer counts as no. Claude cannot answer them. You can change your answer at any time in the [settings](https://firmlore.tech/app/settings).
+The question about saving is asked by Claude, in the conversation. The two questions about sharing are asked on Firmlore's own pages: one to the superadmin who creates the company, one to you when you connect Claude. They name what goes where, nothing is ticked in advance, and no answer counts as no. Claude cannot answer them for you. You can change your answer at any time in the [settings](https://firmlore.tech/app/settings).
 
 Nothing in this plugin runs by itself. It has no hook and no script, and it downloads nothing. Claude follows the two files in `skills/firmlore`, which change only with a new version of the plugin. What Firmlore's server returns is information about your company: rules, files, dates and lists.
 
